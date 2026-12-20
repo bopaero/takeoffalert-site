@@ -25,9 +25,11 @@ history = json.loads((ROOT / "data/version-history.json").read_text())
 REDIRECTS = {
     "/home/": "/",
     "/support/": "/how-to-support/",
-    "/privacy.html": "/privacy/",
-    "/eula.html": "/eula/",
 }
+# GitHub Pages answers /privacy with privacy.html when it exists. The App Store's privacy
+# link and the app's EULA link use those extensionless forms, so serve the full page
+# there (canonical still points at the /privacy/ form), never a redirect stub.
+FULL_COPIES = {"/privacy/": "privacy.html", "/eula/": "eula.html"}
 NAV = {"nav_home": "/", "nav_support": "/how-to-support/", "nav_about": "/about/", "nav_contact": "/contact/"}
 
 esc = html.escape
@@ -97,6 +99,9 @@ def main():
             f'<link rel="canonical" href="{new}"><meta http-equiv="refresh" content="0; url={new}">'
             f'<a href="{new}">This page has moved.</a>\n'))
         print("redirect", old, "->", new)
+    for path, name in FULL_COPIES.items():
+        shutil.copyfile(OUT / path.strip("/") / "index.html", OUT / name)
+        print("copy", path, "->", "/" + name)
     if not data["preview"]:
         (OUT / "CNAME").write_text(data["customDomain"] + "\n")
     nf = OUT / "not-found" / "index.html"
