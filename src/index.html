@@ -1,0 +1,119 @@
+<!-- title: Advanced takeoff monitoring for pilots | description: TakeoffAlert watches your takeoff roll with GPS and counts down the runway left before your reject point, with callouts at 50% and 25% remaining. Free for iPhone and iPad. | path: / | class: home -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Is this takeoff going by the book?</h1>
+      <p class="lede">The flight manual tells you how much runway the takeoff should take. TakeoffAlert tells you, during the roll, whether it actually is. It counts down the runway left before the point where you can still stop, and calls it out.</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="{{appStoreUrl}}">Get TakeoffAlert free</a>
+        <a class="btn btn-quiet" href="#overview">Watch the overview</a>
+      </p>
+      <p class="hero-meta">For iPhone and iPad on iOS {{minimumOS}} or later. Free on the App Store.</p>
+    </div>
+
+    <figure class="rto" id="rto-demo" aria-label="Interactive demo of the TakeoffAlert takeoff display">
+      <div class="rto-screen" id="rto-screen">
+        <div class="rwy-sign" aria-hidden="true"><span class="rwy">19</span><span class="twy">A</span></div>
+        <div class="ring-wrap">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-track" cx="100" cy="100" r="84"/>
+            <circle class="ring-fill" id="ring-fill" cx="100" cy="100" r="84" pathLength="100"/>
+          </svg>
+          <div class="ring-text">
+            <p class="ring-label">Distance until RTO</p>
+            <p class="ring-value" id="rto-value" aria-live="off">1999′</p>
+            <p class="ring-margin">Safety margin: 100′</p>
+          </div>
+          <div class="reject" id="rto-reject" hidden><span>Reject</span></div>
+        </div>
+        <p class="rto-callout" id="rto-callout" aria-live="polite">Lined up on runway 19 at A. Choose how the airplane accelerates, then start the roll.</p>
+        <div class="rto-controls">
+          <div class="accel" role="radiogroup" aria-label="Acceleration">
+            <label><input type="radio" name="accel" value="normal" checked> By the book</label>
+            <label><input type="radio" name="accel" value="slow"> Sluggish</label>
+          </div>
+          <button type="button" class="pill" id="rto-go">In takeoff position</button>
+          <label class="sound"><input type="checkbox" id="rto-sound"> Sound</label>
+        </div>
+      </div>
+      <figcaption>A simplified demo using the numbers on the setup screen below: 2,808′ of runway, a 995′ takeoff roll, 709′ to stop and a 100′ safety margin.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>
+        <img src="/assets/shots/iphone-6.png" alt="Takeoff Setup screen with runway 19 at intersection A: 2,808 feet available, 995 foot takeoff roll, 709 foot stop distance, 100 foot safety margin. Available takeoff roll until RTO: 1,999 feet." width="780" height="1387" loading="lazy">
+        <h3>Enter the numbers from your planning</h3>
+        <p>Takeoff distance available for the runway or intersection, the takeoff roll and the stopping distance from your flight manual. Set a safety margin from 0 to 200 feet, in feet or meters. TakeoffAlert shows how much roll you have before you'd need to reject.</p>
+      </li>
+      <li>
+        <img src="/assets/shots/iphone-1.png" alt="Takeoff screen before the roll: runway 19 at A, distance until RTO 1,999 feet, vocal alerts on, In Takeoff Position button and GPS accuracy plus or minus 16 feet." width="780" height="1387" loading="lazy">
+        <h3>Line up and tap In Takeoff Position</h3>
+        <p>That's the starting point. TakeoffAlert measures your roll from there with GPS and shows the GPS accuracy, so you know what it's working with.</p>
+      </li>
+      <li>
+        <img src="/assets/shots/iphone-2.png" alt="During the roll: green ring, distance until RTO 1,788 feet." width="780" height="1387" loading="lazy">
+        <h3>Take off</h3>
+        <p>The ring fills and the distance counts down as you roll. If the takeoff is going by the book, you're airborne while it's still green.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sequence">
+  <div class="wrap">
+    <h2>When it isn't going by the book</h2>
+    <p class="section-lede">High density altitude or a soft field. TakeoffAlert speaks up as the runway you can still stop on runs out.</p>
+    <div class="frames">
+      <figure><img src="/assets/shots/iphone-3.png" alt="Amber ring, distance until RTO 965 feet." width="780" height="1387" loading="lazy"><figcaption><strong class="amber">Half remaining</strong> The display turns amber. <q>Fifty percent remaining.</q></figcaption></figure>
+      <figure><img src="/assets/shots/iphone-4.png" alt="Red ring, distance until RTO 461 feet." width="780" height="1387" loading="lazy"><figcaption><strong class="red">A quarter remaining</strong> The display turns red. <q>Twenty five percent remaining.</q></figcaption></figure>
+      <figure><img src="/assets/shots/iphone-5.png" alt="Full red screen with a REJECT stop sign." width="780" height="1387" loading="lazy"><figcaption><strong class="red">Reject point</strong> A full-screen stop sign and <q>Reject, reject, reject.</q> You can turn the reject alert off in Settings.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="ipad">
+  <div class="wrap ipad-inner">
+    <img src="/assets/img/multiproduct.png" alt="TakeoffAlert on iPad in Split View beside an airport diagram in an EFB app, and on iPhone." width="1536" height="1025" loading="lazy">
+    <div>
+      <h2>Beside your EFB on iPad</h2>
+      <p>Run TakeoffAlert in Split View next to your airport diagram, or on your iPhone while the iPad stays on the chart.</p>
+    </div>
+  </div>
+</section>
+
+<section class="overview" id="overview">
+  <div class="wrap narrow">
+    <h2>Overview</h2>
+    <figure class="video">
+      <a class="video-frame" href="https://www.youtube.com/watch?v={{videoId}}" data-yt="{{videoId}}">
+        <img src="https://i.ytimg.com/vi/{{videoId}}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">
+        <span class="play">Play video: TakeoffAlert advanced takeoff monitoring</span>
+      </a>
+      <figcaption>TakeoffAlert advanced takeoff monitoring, from setup to the reject alert.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="requirements">
+  <div class="wrap">
+    <h2>What you need</h2>
+    <dl class="reqs">
+      <div><dt>iPhone, or iPad with Wi‑Fi + Cellular</dt><dd>iOS or iPadOS {{minimumOS}} or later. These have GPS built in.</dd></div>
+      <div><dt>Wi‑Fi only iPad or iPod touch</dt><dd>Needs an external GPS connected, such as the Bad Elf Pro.</dd></div>
+      <div><dt>Not supported as the GPS source</dt><dd>Appareo Stratus 1, 2 and 3, and uAvionix Sentry.</dd></div>
+      <div><dt>Price</dt><dd>{{price}} on the App Store.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sibling">
+  <div class="wrap sibling-inner">
+    <img src="/assets/img/altitudealert-icon.jpg" alt="" width="56" height="56">
+    <p>From the same pilot: <a href="{{altitudeAlertUrl}}">AltitudeAlert</a>, advanced altitude management for iPhone and iPad.</p>
+  </div>
+</section>

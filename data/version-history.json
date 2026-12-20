@@ -1,0 +1,6 @@
+[
+  {"version": "1.0.4", "notes": ["iOS/iPadOS 18 compatibility update."]},
+  {"version": "1.0.2", "notes": ["Corrected an issue that caused some text to be dim when the system display was in ‘light’ mode. Now the text displays correctly in either dark or light system modes."]},
+  {"version": "1.0.1", "notes": ["Enabled remote user notifications so important updates or advisories can be immediately delivered when necessary."]},
+  {"version": "1.0", "notes": ["Initial release."]}
+]

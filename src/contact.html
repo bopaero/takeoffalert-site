@@ -1,0 +1,112 @@
+<!-- title: Contact and support | description: Report a problem, ask a question or suggest an improvement for TakeoffAlert. | path: /contact/ | class: contact -->
+<section class="page-head">
+  <div class="wrap">
+    <h1>Contact and support</h1>
+    <p class="page-lede">Report a problem, ask a question or suggest an improvement. The more detail you give, the faster I can help.</p>
+  </div>
+</section>
+
+<section class="contact-body">
+  <div class="wrap contact-grid">
+    <form class="support-form" id="support-form" data-endpoint="{{supportEndpoint}}" data-to="{{contactEmail}}" data-app="TakeoffAlert" novalidate>
+      <input type="hidden" name="app" value="TakeoffAlert">
+      <fieldset>
+        <legend>What's this about?</legend>
+        <div class="choices" role="radiogroup">
+          <label><input type="radio" name="topic" value="Problem" checked> A problem with the app</label>
+          <label><input type="radio" name="topic" value="Question"> A question</label>
+          <label><input type="radio" name="topic" value="Suggestion"> A suggestion</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="device-fields">
+        <legend>Your device</legend>
+        <p class="hint">Find these in the Settings app under General → About.</p>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-device">Device</label>
+            <select id="f-device" name="device" data-required-for="Problem">
+              <option value="">Choose…</option>
+              <option>iPhone</option>
+              <option>iPad (Wi‑Fi + Cellular)</option>
+              <option>iPad (Wi‑Fi only)</option>
+              <option>iPod touch</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-model">Model</label>
+            <input id="f-model" name="model" type="text" autocomplete="off" placeholder="iPhone 15" data-required-for="Problem" maxlength="80">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-os">iOS or iPadOS version</label>
+            <input id="f-os" name="os" type="text" inputmode="decimal" autocomplete="off" placeholder="18.6" data-required-for="Problem" maxlength="20">
+          </div>
+          <div class="field">
+            <label for="f-app">TakeoffAlert version</label>
+            <input id="f-app" name="appVersion" type="text" inputmode="decimal" autocomplete="off" value="{{currentVersion}}" data-required-for="Problem" maxlength="20">
+            <p class="hint">The current version is {{currentVersion}}.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-gps">External GPS <span class="opt">optional</span></label>
+          <input id="f-gps" name="externalGps" type="text" autocomplete="off" placeholder="Bad Elf Pro" maxlength="80">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Details</legend>
+        <div class="field">
+          <label for="f-subject">Summary</label>
+          <input id="f-subject" name="subject" type="text" required maxlength="120" placeholder="Distance until RTO doesn't count down">
+        </div>
+        <div class="field">
+          <label for="f-message" id="message-label">What's happening?</label>
+          <textarea id="f-message" name="message" rows="6" required maxlength="5000" placeholder="What you expected, what happened instead, and how often."></textarea>
+        </div>
+        <div class="field problem-only">
+          <label for="f-steps">What were you doing when it happened? <span class="opt">optional</span></label>
+          <textarea id="f-steps" name="steps" rows="4" maxlength="3000" placeholder="The runway numbers you entered, the GPS accuracy shown, whether other apps like your EFB were open."></textarea>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>How to reach you</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-email2">Confirm email</label>
+          <input id="f-email2" name="email2" type="email" autocomplete="email" required maxlength="120">
+          <p class="hint">A mistyped address is the most common reason I can't reply.</p>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-website">Leave this empty</label>
+          <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+      </fieldset>
+
+      <div class="form-errors" id="form-errors" role="alert" hidden></div>
+      <p class="form-actions">
+        <button type="submit" class="btn btn-dark" id="send">Send message</button>
+      </p>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+
+    <aside class="contact-aside">
+      <h2>Before you write</h2>
+      <p>The <a href="{{userGuideUrl}}">user guide</a> covers setup, the takeoff display and settings.</p>
+      <p>Current status: cleared to update to {{clearedToUpdate}}.</p>
+      <h2>Prefer email?</h2>
+      <p><a href="mailto:{{contactEmail}}?subject=TakeoffAlert">{{contactEmail}}</a></p>
+    </aside>
+  </div>
+</section>
